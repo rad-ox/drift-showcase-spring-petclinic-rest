@@ -1,14 +1,14 @@
 # DRIFT Real-World PR Showcase — Spring Petclinic REST
 
-This fork demonstrates **[DRIFT Free (`v0.11.0`)](https://github.com/rad-ox/drift/releases/tag/v0.11.0)** running in live GitHub Actions pull-request checks on **[Spring Petclinic REST](https://github.com/spring-petclinic/spring-petclinic-rest)** (upstream base `220f4ba8e92c`).
+This fork demonstrates **[DRIFT Free (`v0.13.4`)](https://github.com/rad-ox/drift/releases/tag/v0.13.4)** running in live GitHub Actions pull-request checks on **[Spring Petclinic REST](https://github.com/spring-petclinic/spring-petclinic-rest)** (upstream base `220f4ba8e92c`).
 
-- **DRIFT project & release:** [rad-ox/drift (`v0.11.0`)](https://github.com/rad-ox/drift)
+- **DRIFT project & release:** [rad-ox/drift (`v0.13.4`)](https://github.com/rad-ox/drift)
 - **Important:** All demo PRs target this fork's `main` branch only — never upstream.
 
-## What `v0.11.0` Enforces Here
+## What `v0.13.4` Enforces Here
 
 - **Hardened observed policy (`.drift/config.toml`):** `proof = "verified"` + `require_observations = true` (`core@1`, approved by `rad-ox`).
-- **Strict input binding (`drift-junit:0.11.0`):** `@DriftCase(..., strictWhen = true)` and `DRIFT_STRICT_WHEN=1` verify that tests actually consume contract `when.*` inputs and emit real `drift.observation/1` payload + write-frame records via `c.verify(...)` and `c.checkFrame(...)`.
+- **Strict input binding (`drift-junit:0.13.4`):** `@DriftCase(..., strictWhen = true)` and `DRIFT_STRICT_WHEN=1` verify that tests actually consume contract `when.*` inputs and emit real `drift.observation/1` payload + write-frame records via `c.verify(...)` and `c.checkFrame(...)`.
 - **Single-command gate + independent parity check:**
   ```bash
   DRIFT_STRICT_WHEN=1 drift run --events target/drift-events --gate -- \
@@ -48,9 +48,9 @@ Only `create-valid` is allowed to write to `owners`; `get-found`, `get-not-found
 Every PR runs two independent GitHub Actions checks so you can inspect the exact contrast directly in the PR Checks panel:
 
 1. **`Native JUnit Tests (mvn test)`** — Standard Maven/JUnit 5 test execution without the DRIFT gate.
-2. **`DRIFT v0.11.0 Gate + Independent MIT Verifier`** — Runs `DRIFT_STRICT_WHEN=1 drift run --events target/drift-events --gate` and confirms 100% verdict parity against the open MIT reference verifier (`drift_verify.py --compare-gate`).
+2. **`DRIFT v0.13.4 Gate + Independent MIT Verifier`** — Runs `DRIFT_STRICT_WHEN=1 drift run --events target/drift-events --gate` and confirms 100% verdict parity against the open MIT reference verifier (`drift_verify.py --compare-gate`).
 
-| PR | Branch | Scenario | Native JUnit Tests | DRIFT v0.11.0 Gate + MIT Verifier |
+| PR | Branch | Scenario | Native JUnit Tests | DRIFT v0.13.4 Gate + MIT Verifier |
 |---|---|---|:---:|:---:|
 | `#1` | `demo/false-green` | Reintroduces upstream bug `#390` (blank `address` accepted with HTTP `201`) and weakens test assertions so `mvn test` passes | `PASS` | **`FAIL`** (`bound`, missing observation; parity `ok: true`) |
 | `#2` | `demo/valid-fix` | Legitimate defensive hardening of `OwnerRestControllerV1` (trims owner text fields) with intact contract verification | `PASS` | `PASS` (`4/4 verified`; parity `ok: true`) |
